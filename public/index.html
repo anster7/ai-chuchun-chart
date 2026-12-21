@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 추천 차트 · 요즘 AI는 어떤 브랜드를 추천할까?</title>
+  <meta name="description" content="ChatGPT, Claude, Gemini, 네이버 AI가 카테고리별로 어떤 브랜드를 추천하는지 주간 차트로 보여 줍니다. 데이터: GenRank.com">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">WEEKLY AI RECOMMENDATION CHART</p>
+      <h1>AI 추천 차트</h1>
+      <p class="lead">"○○ 추천해 줘"라고 물으면, 요즘 AI는 누구를 말할까요? 카테고리를 고르면 이번 주 AI 추천 순위와 AI별 추천 비율을 음악 차트처럼 보여 드려요.</p>
+      <div class="picker">
+        <label for="cat-search" class="sr">카테고리 찾기</label>
+        <input id="cat-search" list="cat-list" placeholder="카테고리 검색 (예: 커피, 치킨, 노트북)" autocomplete="off">
+        <datalist id="cat-list"></datalist>
+        <button id="cat-random" type="button">아무거나</button>
+      </div>
+      <div id="chips" class="chips" aria-label="많이 묻는 카테고리"></div>
+      <p id="notice" class="notice" hidden></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="head-row">
+      <div>
+        <h2 id="cat-title">카테고리를 불러오는 중…</h2>
+        <p id="week" class="muted"></p>
+      </div>
+      <span id="sample-badge" class="badge" hidden>예시 데이터 (GenRank 데이터 아님)</span>
+    </section>
+
+    <div class="highlights" id="highlights"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="chart">주간 차트</button>
+      <button role="tab" aria-selected="false" data-tab="models">AI별 추천</button>
+      <button role="tab" aria-selected="false" data-tab="quiz">1위 맞혀보기</button>
+    </nav>
+
+    <section id="tab-chart" class="panel">
+      <ol id="chart" class="chart"></ol>
+    </section>
+
+    <section id="tab-models" class="panel" hidden>
+      <p class="muted" id="window"></p>
+      <div id="favs" class="favs"></div>
+      <div class="table-scroll"><table id="matrix" class="matrix"></table></div>
+      <p class="muted small">칸의 숫자는 그 AI에게 이 카테고리를 물었을 때 답에 이 브랜드가 나온 비율이에요.</p>
+    </section>
+
+    <section id="tab-quiz" class="panel" hidden>
+      <h3 id="quiz-q"></h3>
+      <div id="quiz-choices" class="choices"></div>
+      <p id="quiz-result" class="quiz-result" aria-live="polite"></p>
+      <button id="quiz-next" type="button" class="ghost">다른 카테고리로 한 번 더</button>
+      <p class="muted small">맞힌 횟수: <b id="quiz-score">0</b> / <span id="quiz-total">0</span></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Source: <a href="https://www.genrank.com" rel="noopener" target="_blank">GenRank.com</a> · 순위는 GenRank.com이 매주 측정해 발표한 값을 그대로 보여 줍니다.</p>
+    <p class="muted small">개인 출품작이며 GenRank.com이 운영하지 않습니다. 순위는 특정 브랜드를 보증하거나 권하지 않습니다.</p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

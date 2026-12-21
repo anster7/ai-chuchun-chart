@@ -1,0 +1,11 @@
+{
+  "outputDirectory": "public",
+  "functions": { "api/data.js": { "maxDuration": 15 } },
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'" }
+    ] }
+  ]
+}
