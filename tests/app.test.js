@@ -71,6 +71,7 @@ test('category list keeps national categories that GenRank marks with geo_mode n
     { key: 'services-restaurant-brands', name_ko: '외식 프랜차이즈', geo_mode: null, brands: 236, questions: 40 },
     { key: 'local-cafes', name_ko: '동네 카페', geo_mode: 'city', brands: 50, questions: 90 },
     { key: 'no-count', name_ko: '수 없음', geo_mode: null, questions: 5 },
+    { key: 'products', name_ko: '제품', level: 1, geo_mode: null, brands: 50000, questions: 999 },
   ] });
   assert.deepStrictEqual(list.map((c) => c.key), ['services-restaurant-brands', 'no-count']);
 });
