@@ -66,6 +66,15 @@ test('category list keeps national categories with enough brands', () => {
   assert.deepStrictEqual(list.map((c) => c.key), ['a']);
 });
 
+test('category list keeps national categories that GenRank marks with geo_mode null', () => {
+  const list = core.buildCategoryList({ categories: [
+    { key: 'services-restaurant-brands', name_ko: '외식 프랜차이즈', geo_mode: null, brands: 236, questions: 40 },
+    { key: 'local-cafes', name_ko: '동네 카페', geo_mode: 'city', brands: 50, questions: 90 },
+    { key: 'no-count', name_ko: '수 없음', geo_mode: null, questions: 5 },
+  ] });
+  assert.deepStrictEqual(list.map((c) => c.key), ['services-restaurant-brands', 'no-count']);
+});
+
 test('without a key the route answers with marked sample data', async () => {
   delete process.env.GENRANK_API_KEY;
   const handler = require('../api/data');
